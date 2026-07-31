@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>if(localStorage.getItem('daltonismo')==='true')document.documentElement.classList.add('daltonismo');</script>
+<script>
+/* Bloqueo inmediato: oculta la página y redirige ANTES de pintar nada,
+   asi no hay "vista previa" del contenido sin sesion iniciada. */
+(function(){
+  var paginasLibres = ["registro.html"];
+  var pagina = location.pathname.split("/").pop() || "registro.html";
+  if(paginasLibres.indexOf(pagina) === -1 && localStorage.getItem("sesionActiva") !== "true"){
+    document.documentElement.style.visibility = "hidden";
+    location.replace("registro.html");
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo · Taller en Línea</title>
+<link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><span class="icon">⚙️</span> TALLER EN LÍNEA</div>
+</header>
+
+<nav class="main-nav">
+  <a href="registro.html">Registro</a>
+  <a href="citas.html">Citas</a>
+  <a href="cotizaciones.html">Cotizaciones</a>
+  <a href="servicio.html">Servicio</a>
+  <a href="catalogo.html" class="active">Catálogo</a>
+  <a href="pago.html">Método de Pago</a>
+  <a href="administrador.html">Admin</a>
+</nav>
+
+<main class="page-wrap">
+  <div class="page-intro">
+    <h2>Piezas y Servicios</h2>
+    <p>Consulta nuestro catálogo de piezas y servicios más solicitados, con precios de referencia.</p>
+  </div>
+
+  <div class="grid" id="catalogo-grid">
+    <div class="item-card">
+      <img src="frenos.jpg" alt="frenos">
+      <div class="body">
+        <h3>Frenos</h3>
+        <div class="price">Desde $1,200 MXN</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <img src="motor.jpg" alt="motor">
+      <div class="body">
+        <h3>Motor</h3>
+        <div class="price">Desde $3,500 MXN</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <img src="aceite.jpg" alt="aceite">
+      <div class="body">
+        <h3>Cambio de Aceite</h3>
+        <div class="price">Desde $650 MXN</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <img src="suspension.jpg" alt="suspension">
+      <div class="body">
+        <h3>Suspensión</h3>
+        <div class="price">Desde $2,100 MXN</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <img src="bateria.jpg" alt="bateria">
+      <div class="body">
+        <h3>Batería</h3>
+        <div class="price">Desde $1,450 MXN</div>
+      </div>
+    </div>
+    <div class="item-card">
+      <img src="diagnostico.jpg" alt="diagnostico">
+      <div class="body">
+        <h3>Diagnóstico Computarizado</h3>
+        <div class="price">Desde $500 MXN</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">© 2026 Taller Mecánico en Línea. Todos los derechos reservados.</footer>
+<script src="script.js"></script>
+</body>
+</html>

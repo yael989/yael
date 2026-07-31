@@ -1,0 +1,484 @@
+/* ============================================
+   TALLER MECÁNICO EN LÍNEA — Hoja de estilos
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --bg-cream: #EEF1F8;
+  --bg-dark: #1B2340;
+  --orange: #3B4FE0;
+  --orange-dark: #2E3FBD;
+  --navy: #1F2937;
+  --steel: #64748B;
+  --white: #FFFFFF;
+  --danger: #B3261E;
+  --success: #1E7A3E;
+  --radius: 14px;
+  --shadow: 0 6px 18px rgba(27,35,64,0.10);
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Work Sans', sans-serif;
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg-cream);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+h1,h2,h3,h4{
+  font-family: var(--font-display);
+  letter-spacing: 0.2px;
+  color: var(--bg-dark);
+  margin: 0 0 0.5em;
+}
+
+.hero h1{ text-transform: uppercase; }
+
+a{ color: inherit; text-decoration: none; }
+
+img{ max-width: 100%; display: block; }
+
+/* ---------- Cabecera ---------- */
+.site-header{
+  background: var(--bg-dark);
+  color: var(--white);
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-header .logo{
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-header .logo span.icon{ color: var(--white); font-size: 1.5rem; }
+
+/* ---------- Navegación ---------- */
+.main-nav{
+  background: var(--white);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 24px;
+  border-bottom: 1px solid #E4E8F2;
+}
+
+.main-nav a{
+  display: inline-block;
+  padding: 16px 16px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--navy);
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.main-nav a:hover{ color: var(--orange); }
+
+.main-nav a.active{
+  border-bottom: 3px solid var(--orange);
+  color: var(--orange);
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  position: relative;
+  min-height: 320px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 40px 60px;
+}
+
+.hero::before{
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(20,17,15,0.75) 20%, rgba(20,17,15,0.25) 100%);
+}
+
+.hero h1{
+  position: relative;
+  color: var(--white);
+  font-size: 2.6rem;
+  text-align: right;
+  max-width: 520px;
+}
+
+/* ---------- Contenido genérico ---------- */
+.page-wrap{
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.page-intro{ text-align: center; margin-bottom: 36px; }
+.page-intro p{ color: var(--steel); font-size: 1.05rem; }
+
+.btn{
+  display: inline-block;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 14px 26px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover{ background: var(--orange-dark); transform: translateY(-1px); }
+.btn:active{ transform: translateY(0); }
+.btn.secondary{ background: transparent; border: 2px solid var(--bg-dark); color: var(--bg-dark); }
+.btn.danger{ background: var(--danger); color: var(--white); }
+.btn:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+  outline: 3px solid var(--orange-dark);
+  outline-offset: 2px;
+}
+
+.center{ text-align: center; }
+
+/* ---------- Formularios ---------- */
+.card{
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+.form-grid{
+  display: grid;
+  gap: 18px;
+}
+
+label{
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+input, select, textarea{
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #D8D2C4;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background: var(--bg-cream);
+}
+
+textarea{ resize: vertical; min-height: 90px; }
+
+.field-error{
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 4px;
+  display: none;
+}
+
+.field-error.show{ display: block; }
+
+.alert{
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  display: none;
+}
+
+.alert.show{ display: block; }
+.alert.success{ background: #E4F3E9; color: var(--success); border: 1px solid var(--success); }
+.alert.error{ background: #FBEAE9; color: var(--danger); border: 1px solid var(--danger); }
+
+/* ---------- Grillas de tarjetas (Catálogo / Cotizaciones) ---------- */
+.grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+@media (min-width: 700px){
+  .grid{
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    max-width: 1100px;
+  }
+}
+
+.item-card{
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.item-card img{ height: 220px; object-fit: cover; width: 100%; }
+
+.item-card .body{ padding: 18px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+.item-card h3{ font-size: 1.05rem; margin: 0; }
+
+.item-card .price{
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: var(--steel);
+  font-size: 1.05rem;
+  margin-top: auto;
+}
+
+.item-card .btn{ margin-top: 10px; width: 100%; text-align: center; }
+
+.price-box{
+  background: #F4F1E8;
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--bg-dark);
+  font-size: 1.15rem;
+}
+
+/* ---------- Tablas (Admin) ---------- */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+th, td{
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid #EFE9DC;
+  font-size: 0.92rem;
+}
+
+th{
+  background: var(--bg-dark);
+  color: var(--white);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+tr:last-child td{ border-bottom: none; }
+
+.empty-state{
+  text-align: center;
+  color: var(--steel);
+  padding: 30px;
+  background: var(--white);
+  border-radius: var(--radius);
+}
+
+.section-title{
+  font-size: 1.2rem;
+  margin: 34px 0 14px;
+  border-left: 6px solid var(--orange);
+  padding-left: 12px;
+}
+
+.tabs{
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.tab-btn{
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--bg-dark);
+  background: transparent;
+  font-family: var(--font-display);
+  cursor: pointer;
+}
+
+.tab-btn.active{ background: var(--bg-dark); color: var(--white); }
+
+.pay-options{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.pay-option{
+  border: 2px solid #D8D2C4;
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--white);
+  font-weight: 600;
+}
+
+.pay-option.selected{ border-color: var(--orange-dark); background: #FDF1DE; }
+
+.badge{
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge.pendiente{ background: #FDF1DE; color: var(--orange-dark); }
+.badge.confirmada{ background: #E4F3E9; color: var(--success); }
+
+.site-footer{
+  background: var(--bg-dark);
+  color: #C9C2B4;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px){
+  .hero{ justify-content: center; padding: 30px 20px; }
+  .hero h1{ text-align: center; font-size: 1.9rem; }
+  .site-header{ padding: 14px 18px; }
+  .main-nav{ padding: 0 10px; justify-content: center; }
+}
+
+/* ============================================
+   MODO DALTONISMO — repaleta completa del sitio
+   Usa la paleta Okabe-Ito (segura para los tipos
+   mas comunes de daltonismo: protanopia y
+   deuteranopia). Al reescribir las variables de
+   color, TODO lo que las usa (fondo, header, nav,
+   botones, tarjetas, textos) cambia de una vez.
+   Ademas se ajustan los pocos colores que estaban
+   escritos "a mano" (no como variable) y se anaden
+   simbolos para no depender solo del color.
+   ============================================ */
+html.daltonismo{
+  --bg-cream: #EEF3FA;      /* fondo general: azul muy claro en vez de crema */
+  --bg-dark:  #0B2545;      /* header/footer: azul marino profundo */
+  --orange:      #0072B2;   /* acento principal: azul (Okabe-Ito "blue") */
+  --orange-dark: #00517D;   /* acento en hover/activo: azul mas oscuro */
+  --navy:  #10151C;         /* texto de titulos: casi negro, neutro */
+  --steel: #52606D;         /* texto secundario: gris azulado */
+  --danger:  #D55E00;       /* vermellon en vez de rojo */
+  --success: #009E73;       /* verde azulado en vez de verde puro */
+  --shadow: 0 6px 18px rgba(11,37,69,0.16);
+}
+
+/* Fondos que estaban escritos con un color fijo (no variable)
+   se ajustan a mano para que combinen con la nueva paleta */
+html.daltonismo .alert.success{ background:#DCF3EC; }
+html.daltonismo .alert.error{ background:#FBE7DA; }
+
+html.daltonismo .badge.pendiente{ background:#FDEEDF; color:#D55E00; }
+html.daltonismo .badge.confirmada{ background:#D9F2EA; color:#009E73; }
+
+html.daltonismo .pay-option.selected{ background:#E6F0FA; }
+
+html.daltonismo .price-box{ background:#E6F0FA; }
+
+html.daltonismo .site-footer{ color:#AFC3DA; }
+
+html.daltonismo .item-card .price{ color:#3E4C59; }
+
+html.daltonismo .hero::before{
+  background: linear-gradient(90deg, rgba(11,37,69,0.78) 20%, rgba(11,37,69,0.3) 100%);
+}
+
+/* Simbolos ademas de color, para que el estado no dependa solo del tono */
+html.daltonismo .alert.success::before{ content:"✓ "; font-weight:700; }
+html.daltonismo .alert.error::before{ content:"✕ "; font-weight:700; }
+
+
+/* ---------- Botón flotante de accesibilidad ---------- */
+.a11y-toggle{
+  margin-left: auto;
+  background: rgba(255,255,255,0.12);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.a11y-toggle:hover{ background: rgba(255,255,255,0.22); }
+.a11y-toggle.active{ background: var(--white); color: var(--bg-dark); border-color: var(--white); }
+
+@media (max-width: 640px){
+  .site-header{ flex-wrap: wrap; }
+  .a11y-toggle{ margin-left: 0; }
+}
+
+/* ============================================
+   PANTALLA DE BIENVENIDA
+   ============================================ */
+.welcome-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(27,35,64,0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: welcomeFade 0.25s ease;
+}
+
+.welcome-overlay.hidden{ display: none; }
+
+@keyframes welcomeFade{
+  from{ opacity: 0; }
+  to{ opacity: 1; }
+}
+
+.welcome-box{
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 32px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.welcome-icon{ font-size: 2.6rem; margin-bottom: 10px; }
+
+.welcome-box h2{ margin-bottom: 10px; }
+
+.welcome-box p{ color: var(--steel); margin-bottom: 6px; }
+
+.welcome-detalle{
+  font-weight: 600;
+  color: var(--bg-dark);
+  margin: 14px 0 22px;
+}
+
+.welcome-box .btn{ width: 100%; }

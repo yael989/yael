@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>if(localStorage.getItem('daltonismo')==='true')document.documentElement.classList.add('daltonismo');</script>
+<script>
+/* Bloqueo inmediato: oculta la página y redirige ANTES de pintar nada,
+   asi no hay "vista previa" del contenido sin sesion iniciada. */
+(function(){
+  var paginasLibres = ["registro.html"];
+  var pagina = location.pathname.split("/").pop() || "registro.html";
+  if(paginasLibres.indexOf(pagina) === -1 && localStorage.getItem("sesionActiva") !== "true"){
+    document.documentElement.style.visibility = "hidden";
+    location.replace("registro.html");
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicio · Taller en Línea</title>
+<link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><span class="icon">⚙️</span> TALLER EN LÍNEA</div>
+</header>
+
+<nav class="main-nav">
+  <a href="registro.html">Registro</a>
+  <a href="citas.html">Citas</a>
+  <a href="cotizaciones.html">Cotizaciones</a>
+  <a href="servicio.html" class="active">Servicio</a>
+  <a href="catalogo.html">Catálogo</a>
+  <a href="pago.html">Método de Pago</a>
+  <a href="administrador.html">Admin</a>
+</nav>
+
+<main class="page-wrap">
+  <div id="saludo-usuario" class="page-intro" style="text-align:left; margin-bottom:24px;"></div>
+  <div class="grid">
+    <div class="item-card">
+      <img src="preventivo.jpg" alt="Mantenimiento preventivo">
+      <div class="body">
+        <h3>Mantenimiento preventivo</h3>
+        <p>Cambios de aceite, filtros y revisiones generales para que tu auto no falle.</p>
+      </div>
+    </div>
+    <div class="item-card">
+      <img src="frenoss.jpg" alt="Cambio de frenos">
+      <div class="body">
+        <h3>Frenos y suspensión</h3>
+        <p>Diagnóstico y reemplazo de piezas críticas de seguridad.</p>
+      </div>
+    </div>
+    <div class="item-card">
+      <img src="diagnosticocompu.jpg" alt="Diagnóstico computarizado">
+      <div class="body">
+        <h3>Diagnóstico computarizado</h3>
+        <p>Escaneo electrónico para detectar fallas antes de que empeoren.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">© 2026 Taller Mecánico en Línea. Todos los derechos reservados.</footer>
+<script src="script.js"></script>
+</body>
+</html>

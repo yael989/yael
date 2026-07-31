@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>if(localStorage.getItem('daltonismo')==='true')document.documentElement.classList.add('daltonismo');</script>
+<script>
+/* Bloqueo inmediato: si ya hay una sesión iniciada, esta pantalla de
+   registro/inicio de sesión queda bloqueada. Se oculta y se redirige
+   ANTES de pintar nada, así no se puede volver a ver el formulario
+   mientras la sesión siga activa (ni con el botón "atrás" del navegador). */
+(function(){
+  var usuario = null;
+  try{ usuario = JSON.parse(localStorage.getItem('usuarioActual')); }catch(e){}
+  if(localStorage.getItem('sesionActiva') === 'true'){
+    document.documentElement.style.visibility = 'hidden';
+    if(usuario && usuario.rol === 'admin'){
+      location.replace('administrador.html');
+    } else {
+      location.replace('servicio.html');
+    }
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro · Taller en Línea</title>
+<link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><span class="icon">⚙️</span> TALLER EN LÍNEA</div>
+</header>
+
+<nav class="main-nav">
+  <a href="registro.html" class="active">Registro</a>
+  <a href="citas.html">Citas</a>
+  <a href="cotizaciones.html">Cotizaciones</a>
+  <a href="servicio.html">Servicio</a>
+  <a href="catalogo.html">Catálogo</a>
+  <a href="pago.html">Método de Pago</a>
+  <a href="administrador.html">Admin</a>
+</nav>
+
+<section class="hero" style="background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1400&q=80');">
+  <h1>Taller Mecánico en Línea<br><span style="font-size:0.55em; font-weight:500;">¡Bienvenido a nuestro taller mecánico!</span></h1>
+</section>
+
+<main class="page-wrap" style="max-width:560px;">
+  <div class="card">
+    <div class="access-tabs" role="tablist">
+      <button type="button" id="tab-cliente" class="access-tab active" role="tab">Soy cliente</button>
+      <button type="button" id="tab-admin" class="access-tab" role="tab">Soy administrador</button>
+    </div>
+
+    <div id="panel-cliente">
+      <div class="access-tabs access-tabs-sub" role="tablist">
+        <button type="button" id="subtab-registrar" class="access-tab active" role="tab">Registrarme</button>
+        <button type="button" id="subtab-login" class="access-tab" role="tab">Iniciar sesión</button>
+      </div>
+      <div id="registro-alert" class="alert"></div>
+      <form id="form-registro" class="form-grid" novalidate>
+        <div id="campo-nombre">
+          <label for="reg-nombre">Nombre completo</label>
+          <input type="text" id="reg-nombre" placeholder="" required>
+          <div class="field-error" id="reg-nombre-error">Escribe tu nombre completo.</div>
+        </div>
+        <div>
+          <label for="reg-correo">Correo electrónico</label>
+          <input type="email" id="reg-correo" placeholder="" required>
+          <div class="field-error" id="reg-correo-error">Ingresa un correo válido.</div>
+        </div>
+        <div id="campo-telefono">
+          <label for="reg-telefono">Teléfono</label>
+          <input type="tel" id="reg-telefono" placeholder="10 dígitos" required>
+          <div class="field-error" id="reg-telefono-error">Ingresa un teléfono válido (10 dígitos).</div>
+        </div>
+        <div>
+          <label for="reg-password">Contraseña</label>
+          <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" required>
+          <div class="field-error" id="reg-password-error">La contraseña debe tener al menos 6 caracteres.</div>
+        </div>
+        <div id="reg-confirm-wrap">
+          <label for="reg-password-confirm">Confirmar contraseña</label>
+          <input type="password" id="reg-password-confirm" placeholder="">
+          <div class="field-error" id="reg-password-confirm-error">Las contraseñas no coinciden.</div>
+        </div>
+        <button type="submit" class="btn" id="reg-submit-btn">Registrar</button>
+      </form>
+    </div>
+
+    <div id="panel-admin" style="display:none;">
+      <h3 style="margin-top:0;">Acceso de administrador</h3>
+      <p style="color:var(--steel); font-size:0.9rem; margin-top:-8px;">Ingresa con tu usuario y contraseña de administrador.</p>
+      <div id="admin-login-alert" class="alert"></div>
+      <form id="form-admin-login" class="form-grid" novalidate>
+        <div>
+          <label for="admin-usuario">Usuario</label>
+          <input type="text" id="admin-usuario" required>
+        </div>
+        <div>
+          <label for="admin-password">Contraseña</label>
+          <input type="password" id="admin-password" required>
+        </div>
+        <button type="submit" class="btn">Entrar como administrador</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- Pantalla de bienvenida -->
+<div id="welcome-screen" class="welcome-overlay hidden">
+  <div class="welcome-box">
+    <div class="welcome-icon">🔧</div>
+    <h2 id="welcome-titulo">¡Bienvenido!</h2>
+    <p id="welcome-texto">Tu cuenta está lista.</p>
+    <div id="welcome-detalle" class="welcome-detalle"></div>
+    <button class="btn" id="welcome-continuar">Ir al panel de servicio</button>
+  </div>
+</div>
+
+<footer class="site-footer">© 2026 Taller Mecánico en Línea · Atención: Giovanni Yael — Tel. 56 1601 1628</footer>
+<script src="script.js"></script>
+</body>
+</html>

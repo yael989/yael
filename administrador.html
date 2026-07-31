@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>if(localStorage.getItem('daltonismo')==='true')document.documentElement.classList.add('daltonismo');</script>
+<script>
+/* Bloqueo inmediato: solo administradores con sesión iniciada pueden ver este panel. */
+(function(){
+  var usuario = null;
+  try{ usuario = JSON.parse(localStorage.getItem('usuarioActual')); }catch(e){}
+  var esAdmin = localStorage.getItem('sesionActiva') === 'true' && usuario && usuario.rol === 'admin';
+  if(!esAdmin){
+    document.documentElement.style.visibility = 'hidden';
+    location.replace('registro.html');
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrador · Taller en Línea</title>
+<link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><span class="icon">⚙️</span> TALLER EN LÍNEA</div>
+</header>
+
+<nav class="main-nav">
+  <a href="registro.html">Registro</a>
+  <a href="citas.html">Citas</a>
+  <a href="cotizaciones.html">Cotizaciones</a>
+  <a href="servicio.html">Servicio</a>
+  <a href="catalogo.html">Catálogo</a>
+  <a href="pago.html">Método de Pago</a>
+  <a href="administrador.html" class="active">Admin</a>
+</nav>
+
+<main class="page-wrap" id="admin-panel">
+  <div class="page-intro">
+    <h2>Panel de administrador</h2>
+    <p>Consulta, edita y elimina la información registrada en el sitio.</p>
+  </div>
+
+  <h3 class="section-title">Usuarios registrados</h3>
+  <div id="admin-registros"></div>
+
+  <h3 class="section-title">Citas agendadas</h3>
+  <div id="admin-citas"></div>
+
+  <h3 class="section-title">Cotizaciones solicitadas</h3>
+  <div id="admin-cotizaciones"></div>
+
+  <h3 class="section-title">Pagos registrados</h3>
+  <div id="admin-pagos"></div>
+</main>
+
+<!-- Modal: Editar registro (panel de administrador) -->
+<div id="modalEditar" class="edit-overlay hidden">
+  <div class="edit-box">
+    <h3 id="editar-titulo">Editar registro</h3>
+    <div class="alert" id="editar-alert"></div>
+    <form id="form-editar" class="form-grid"></form>
+    <div class="edit-actions">
+      <button type="button" class="btn secondary" id="editar-cancelar">Cancelar</button>
+      <button type="submit" form="form-editar" class="btn" id="editar-guardar">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">© 2026 Taller Mecánico en Línea. Todos los derechos reservados.</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>if(localStorage.getItem('daltonismo')==='true')document.documentElement.classList.add('daltonismo');</script>
+<script>
+/* Bloqueo inmediato: oculta la página y redirige ANTES de pintar nada,
+   asi no hay "vista previa" del contenido sin sesion iniciada. */
+(function(){
+  var paginasLibres = ["registro.html"];
+  var pagina = location.pathname.split("/").pop() || "registro.html";
+  if(paginasLibres.indexOf(pagina) === -1 && localStorage.getItem("sesionActiva") !== "true"){
+    document.documentElement.style.visibility = "hidden";
+    location.replace("registro.html");
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método de Pago · Taller en Línea</title>
+<link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><span class="icon">⚙️</span> TALLER EN LÍNEA</div>
+</header>
+
+<nav class="main-nav">
+  <a href="registro.html">Registro</a>
+  <a href="citas.html">Citas</a>
+  <a href="cotizaciones.html">Cotizaciones</a>
+  <a href="servicio.html">Servicio</a>
+  <a href="catalogo.html">Catálogo</a>
+  <a href="pago.html" class="active">Método de Pago</a>
+  <a href="administrador.html">Admin</a>
+</nav>
+
+<main class="page-wrap" style="max-width:640px;">
+  <div class="page-intro">
+    <h2>Método de pago</h2>
+    <p>Revisa tu pedido, selecciona cómo deseas pagar e ingresa tus datos.</p>
+  </div>
+
+  <div id="resumen-pedido" class="card" style="display:none;">
+    <h3 style="margin-top:0;">Resumen de tu pedido</h3>
+    <div id="resumen-pedido-lista"></div>
+    <div id="resumen-pedido-total" class="cart-total"></div>
+  </div>
+
+  <div id="pago-alert" class="alert"></div>
+
+  <div id="pago-form-wrap">
+    <div class="pay-options">
+      <div class="pay-option" data-metodo="tarjeta"> Tarjeta</div>
+      <div class="pay-option" data-metodo="efectivo"> Efectivo</div>
+      <div class="pay-option" data-metodo="transferencia"> Transferencia</div>
+    </div>
+
+    <div class="card">
+      <form id="form-pago" class="form-grid" novalidate>
+        <div id="campos-tarjeta" class="form-grid" style="display:none;">
+          <div>
+            <label for="pago-titular">Nombre del titular</label>
+            <input type="text" id="pago-titular" placeholder="Como aparece en la tarjeta">
+            <div class="field-error" id="pago-titular-error">Ingresa el nombre del titular.</div>
+          </div>
+          <div>
+            <label for="pago-numero">Número de tarjeta</label>
+            <input type="text" id="pago-numero" placeholder="0000 0000 0000 0000" maxlength="19">
+            <div class="field-error" id="pago-numero-error">Ingresa un número de tarjeta válido (16 dígitos).</div>
+          </div>
+          <div style="display:flex; gap:16px;">
+            <div style="flex:1;">
+              <label for="pago-vencimiento">Vencimiento</label>
+              <input type="text" id="pago-vencimiento" placeholder="MM/AA" maxlength="5">
+              <div class="field-error" id="pago-vencimiento-error">Formato MM/AA, con mes válido (01-12).</div>
+            </div>
+            <div style="flex:1;">
+              <label for="pago-cvv">CVV</label>
+              <input type="text" id="pago-cvv" placeholder="123" maxlength="4">
+              <div class="field-error" id="pago-cvv-error">Ingresa un CVV válido (3 o 4 dígitos).</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="campos-transferencia" class="form-grid" style="display:none;">
+          <p style="color:var(--steel); font-size:0.9rem; margin:0;">Realiza tu transferencia a la cuenta CLABE 0123 4567 8901 2345 67 y anota el folio o número de referencia que te dio tu banco.</p>
+          <div>
+            <label for="pago-referencia">Folio / referencia de transferencia</label>
+            <input type="text" id="pago-referencia" placeholder="Ej. 000123456">
+            <div class="field-error" id="pago-referencia-error">Ingresa el folio o referencia de tu transferencia.</div>
+          </div>
+        </div>
+
+        <div id="campos-efectivo" class="form-grid" style="display:none;">
+          <p style="color:var(--steel); font-size:0.9rem; margin:0;">Pagarás en efectivo directamente en el taller al recoger tu vehículo o recibir el servicio.</p>
+        </div>
+
+        <button type="submit" class="btn">Confirmar y pagar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmación de pago, se muestra dentro de la misma página -->
+  <div id="pago-confirmacion" class="card" style="display:none;">
+    <h3 style="margin-top:0;">✅ Pago confirmado</h3>
+    <div id="pago-confirmacion-detalle"></div>
+    <a href="servicio.html" class="btn" style="margin-top:16px; display:inline-block;">Volver al panel de servicio</a>
+  </div>
+</main>
+
+<footer class="site-footer">© 2026 Taller Mecánico en Línea. Todos los derechos reservados.</footer>
+<script src="script.js"></script>
+</body>
+</html>

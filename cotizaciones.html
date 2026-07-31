@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>if(localStorage.getItem('daltonismo')==='true')document.documentElement.classList.add('daltonismo');</script>
+<script>
+/* Bloqueo inmediato: oculta la página y redirige ANTES de pintar nada,
+   asi no hay "vista previa" del contenido sin sesion iniciada. */
+(function(){
+  var paginasLibres = ["registro.html"];
+  var pagina = location.pathname.split("/").pop() || "registro.html";
+  if(paginasLibres.indexOf(pagina) === -1 && localStorage.getItem("sesionActiva") !== "true"){
+    document.documentElement.style.visibility = "hidden";
+    location.replace("registro.html");
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cotizaciones · Taller en Línea</title>
+<link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><span class="icon">⚙️</span> TALLER EN LÍNEA</div>
+</header>
+
+<nav class="main-nav">
+  <a href="registro.html">Registro</a>
+  <a href="citas.html">Citas</a>
+  <a href="cotizaciones.html" class="active">Cotizaciones</a>
+  <a href="servicio.html">Servicio</a>
+  <a href="catalogo.html">Catálogo</a>
+  <a href="pago.html">Método de Pago</a>
+  <a href="administrador.html">Admin</a>
+</nav>
+
+<main class="page-wrap" style="max-width:640px;">
+  <div class="card">
+    <h3 style="margin-top:0;">Solicita tu Cotización</h3>
+    <div id="cotizaciones-alert" class="alert"></div>
+    <form id="form-cotizaciones" class="form-grid" novalidate>
+      <div>
+        <label for="cot-vehiculo">Vehículo</label>
+        <input type="text" id="cot-vehiculo" placeholder="Ej. Nissan Versa 2020" required>
+        <div class="field-error" id="cot-vehiculo-error">Escribe la marca y modelo de tu vehículo.</div>
+      </div>
+      <div>
+        <label for="cot-servicio">Tipo de reparación</label>
+        <select id="cot-servicio" required>
+          <option value="">Selecciona una opción</option>
+        </select>
+        <div class="field-error" id="cot-servicio-error">Selecciona el tipo de reparación.</div>
+      </div>
+      <div id="cot-precio-box" class="price-box" style="display:none;"></div>
+      <button type="submit" class="btn">Solicitar cotización</button>
+    </form>
+  </div>
+
+  <h3 class="section-title">Mis cotizaciones solicitadas</h3>
+  <table>
+    <thead>
+      <tr><th>Vehículo</th><th>Reparación</th><th>Precio</th><th>Estado</th></tr>
+    </thead>
+    <tbody id="cotizaciones-lista"></tbody>
+  </table>
+</main>
+
+<footer class="site-footer">© 2026 Taller Mecánico en Línea. Todos los derechos reservados.</footer>
+<script src="script.js"></script>
+</body>
+</html>

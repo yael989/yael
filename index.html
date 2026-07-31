@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller en Línea</title>
+<script>
+/* index.html es solo un punto de entrada: si ya hay sesión, va directo
+   al panel de servicio; si no, va al formulario de registro/inicio de
+   sesión en registro.html (que es el único formulario real del sitio). */
+(function(){
+  document.documentElement.style.visibility = 'hidden';
+  if(localStorage.getItem('sesionActiva') === 'true'){
+    location.replace('servicio.html');
+  } else {
+    location.replace('registro.html');
+  }
+})();
+</script>
+</head>
+<body>
+</body>
+</html>

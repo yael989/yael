@@ -1,0 +1,36 @@
+﻿<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- Modal: Cambiar contraseña -->
+<div id="modalChangePass" class="modal-overlay hidden">
+<div class="modal-box">
+<h3>Cambiar contraseña</h3>
+<div class="form-group"><label>Contraseña actual</label><input type="password" id="cpCurrent"></div>
+<div class="form-group"><label>Nueva contraseña</label><input type="password" id="cpNew"></div>
+<div class="form-group"><label>Confirmar</label><input type="password" id="cpConfirm"></div>
+<div class="error-msg" id="cpError"></div>
+<div class="modal-actions">
+<button class="btn-outline" onclick="closeChangePass()">Cancelar</button>
+<button class="btn-primary" onclick="saveChangePass()">Guardar</button>
+</div>
+</div>
+</div>
+
+<!-- Modal: Responder cotización -->
+<div id="modalRespond" class="modal-overlay hidden">
+<div class="modal-box">
+<h3>Responder cotización</h3>
+<p id="respondDesc" style="color:var(--muted);font-size:13px;margin-bottom:12px;"></p>
+<div class="form-group"><label>Precio (MXN)</label><input type="number" id="respondPrecio" min="0"></div>
+<div class="form-group"><label>Comentario (opcional)</label><textarea id="respondComentario" rows="3"></textarea></div>
+<div class="error-msg" id="respondError"></div>
+<div class="modal-actions">
+<button class="btn-outline" onclick="closeRespond()">Cancelar</button>
+<button class="btn-primary" onclick="saveRespond()">Enviar</button>
+</div>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

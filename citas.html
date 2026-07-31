@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>if(localStorage.getItem('daltonismo')==='true')document.documentElement.classList.add('daltonismo');</script>
+<script>
+/* Bloqueo inmediato: oculta la página y redirige ANTES de pintar nada,
+   asi no hay "vista previa" del contenido sin sesion iniciada. */
+(function(){
+  var paginasLibres = ["registro.html"];
+  var pagina = location.pathname.split("/").pop() || "registro.html";
+  if(paginasLibres.indexOf(pagina) === -1 && localStorage.getItem("sesionActiva") !== "true"){
+    document.documentElement.style.visibility = "hidden";
+    location.replace("registro.html");
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citas · Taller en Línea</title>
+<link rel="stylesheet" href="stilos.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo"><span class="icon">⚙️</span> TALLER EN LÍNEA</div>
+</header>
+
+<nav class="main-nav">
+  <a href="registro.html">Registro</a>
+  <a href="citas.html" class="active">Citas</a>
+  <a href="cotizaciones.html">Cotizaciones</a>
+  <a href="servicio.html">Servicio</a>
+  <a href="catalogo.html">Catálogo</a>
+  <a href="pago.html">Método de Pago</a>
+  <a href="administrador.html">Admin</a>
+</nav>
+
+<main class="page-wrap" style="max-width:640px;">
+  <div class="card">
+    <h3 style="margin-top:0;">Agendar Cita</h3>
+    <div id="citas-alert" class="alert"></div>
+    <form id="form-citas" class="form-grid" novalidate>
+      <div>
+        <label for="cita-vehiculo">Vehículo</label>
+        <input type="text" id="cita-vehiculo" placeholder="" required>
+      </div>
+      <div>
+        <label for="cita-servicio">Tipo de servicio</label>
+        <select id="cita-servicio" required>
+          <option value="">Selecciona una opción</option>
+          <option>Cambio de aceite</option>
+          <option>Alineación y balanceo</option>
+          <option>Frenos</option>
+          <option>Diagnóstico general</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:160px;">
+          <label for="cita-fecha">Fecha</label>
+          <input type="date" id="cita-fecha" required>
+        </div>
+        <div style="flex:1; min-width:160px;">
+          <label for="cita-hora">Hora</label>
+          <input type="time" id="cita-hora" required>
+        </div>
+      </div>
+      <button type="submit" class="btn">Agendar</button>
+    </form>
+  </div>
+
+  <h3 class="section-title">Mis citas agendadas</h3>
+  <table>
+    <thead>
+      <tr><th>Vehículo</th><th>Servicio</th><th>Fecha / hora</th><th>Estado</th></tr>
+    </thead>
+    <tbody id="citas-lista"></tbody>
+  </table>
+</main>
+
+<footer class="site-footer">© 2026 Taller Mecánico en Línea. Todos los derechos reservados.</footer>
+<script src="script.js"></script>
+</body>
+</html>
